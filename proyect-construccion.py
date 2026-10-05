@@ -6,3 +6,6 @@ print(resultado)
 
 Frutas = ["Palta","mango"]
 print(Frutas)
+
+Nombre = "Jorge kabraso"
+print(Nombre)
