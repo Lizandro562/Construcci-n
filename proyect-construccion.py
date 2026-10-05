@@ -34,3 +34,5 @@ if a == 2:
     print(llamado)
 
 
+Nombre = "Sofi"
+print("Hola sofi" + Nombre)
