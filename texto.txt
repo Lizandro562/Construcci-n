@@ -1,2 +1,5 @@
 "Este proyecto tiene como objetivo aprender a utilizar Git
 para controlar las diferentes versiones de un archivo."
+
+
+george dile a tu prima que la amo
