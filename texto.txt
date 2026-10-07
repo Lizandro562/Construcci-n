@@ -1,0 +1,2 @@
+"Este proyecto tiene como objetivo aprender a utilizar Git
+para controlar las diferentes versiones de un archivo."
