@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {"name": "Aplicación (PostgreSQL)", "type": "debugpy", "request": "launch",
+         "program": "${workspaceFolder}/main.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+        {"name": "Aplicación (memoria)", "type": "debugpy", "request": "launch",
+         "program": "${workspaceFolder}/main.py", "args": ["--memoria"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+        {"name": "Pruebas (ventana)", "type": "debugpy", "request": "launch",
+         "program": "${workspaceFolder}/ejecutar_pruebas.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+        {"name": "Pruebas (terminal)", "type": "debugpy", "request": "launch", "module": "unittest",
+         "args": ["discover", "-s", "tests", "-t", ".", "-v"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+    ]
+}
