@@ -24,11 +24,13 @@ def main() -> None:
     from polleria.inicio import crear_casos_de_uso
     from polleria.presentacion.capturas import capturar_ventana
     from polleria.presentacion.pruebas import PantallaPruebas
+    from polleria.presentacion.tema import aplicar_tema
 
     casos = crear_casos_de_uso("memoria")
     administrador = casos.iniciar_sesion.ejecutar("admin", "Demo123!")   # usuario ficticio de demostración
 
     ventana = tk.Tk()
+    aplicar_tema(ventana)
     ventana.title("Pollería · Ejecución de pruebas automáticas")
     ventana.geometry("1300x620")
     pantalla = PantallaPruebas(ventana, casos, administrador)

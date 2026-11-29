@@ -8,7 +8,7 @@ from .mensajes import leer_fecha, mostrar_error, vaciar
 
 def _crear_tabla(padre, columnas):
     tabla = ttk.Treeview(padre, columns=[c[0] for c in columnas], show="headings",
-                         height=7, selectmode="browse")
+                         height=5, selectmode="browse")
     for clave, titulo, ancho in columnas:
         tabla.heading(clave, text=titulo)
         tabla.column(clave, width=ancho, anchor="w")

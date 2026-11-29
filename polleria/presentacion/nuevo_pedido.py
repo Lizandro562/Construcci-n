@@ -56,7 +56,7 @@ class PantallaNuevoPedido(ttk.Frame):
         columnas = (("producto", "Producto", 340), ("cantidad", "Cant.", 60),
                     ("precio", "Precio (S/)", 100), ("subtotal", "Subtotal (S/)", 110))
         self.tabla = ttk.Treeview(prod, columns=[c[0] for c in columnas], show="headings",
-                                  height=8, selectmode="browse")
+                                  height=5, selectmode="browse")
         for clave, titulo, ancho in columnas:
             self.tabla.heading(clave, text=titulo)
             self.tabla.column(clave, width=ancho, anchor="w")

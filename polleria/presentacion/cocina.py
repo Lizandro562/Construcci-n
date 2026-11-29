@@ -19,7 +19,7 @@ class PantallaCocina(ttk.Frame):
         columnas = (("pedido", "N.º", 60), ("hora", "Hora", 70), ("modalidad", "Modalidad", 100),
                     ("estado", "Estado", 120), ("productos", "Productos", 520))
         self.tabla = ttk.Treeview(self, columns=[c[0] for c in columnas], show="headings",
-                                  height=14, selectmode="browse")
+                                  height=11, selectmode="browse")
         for clave, titulo, ancho in columnas:
             self.tabla.heading(clave, text=titulo)
             self.tabla.column(clave, width=ancho, anchor="w")

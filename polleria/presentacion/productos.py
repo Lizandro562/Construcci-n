@@ -17,7 +17,7 @@ class PantallaProductos(ttk.Frame):
                     ("categoria", "Categoría", 130), ("precio", "Precio (S/)", 90),
                     ("activo", "Activo", 70))
         self.tabla = ttk.Treeview(self, columns=[c[0] for c in columnas], show="headings",
-                                  height=12, selectmode="browse")
+                                  height=6, selectmode="browse")
         for clave, titulo, ancho in columnas:
             self.tabla.heading(clave, text=titulo)
             self.tabla.column(clave, width=ancho, anchor="w")

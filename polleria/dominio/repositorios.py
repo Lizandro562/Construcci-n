@@ -21,6 +21,13 @@ class UsuarioRepositorio(ABC):
     @abstractmethod
     def obtener(self, id_usuario: int) -> Optional[Usuario]: ...
 
+    @abstractmethod
+    def listar(self) -> list: ...
+
+    @abstractmethod
+    def guardar(self, usuario: Usuario) -> Usuario:
+        """Inserta (id None) o actualiza la cuenta y devuelve el usuario con su id."""
+
 
 class ProductoRepositorio(ABC):
     @abstractmethod

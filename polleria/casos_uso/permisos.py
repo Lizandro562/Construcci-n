@@ -14,6 +14,7 @@ class Permiso(Enum):
     CAMBIAR_ESTADO = "cambiar_estado"             # HU-08
     CANCELAR_PEDIDO = "cancelar_pedido"           # HU-09
     COBRAR = "cobrar"                             # HU-10
+    GESTIONAR_CUENTAS = "gestionar_cuentas"       # HU-02, RF-02
     CONSULTAR = "consultar"                       # HU-11
     EJECUTAR_PRUEBAS = "ejecutar_pruebas"         # SUPUESTO: evidencia de las Tablas 17 y 18
 
@@ -21,7 +22,7 @@ class Permiso(Enum):
 # SUPUESTO: matriz deducida de las historias de usuario (el informe no la tabula).
 PERMISOS_POR_ROL = {
     Rol.ADMINISTRADOR: {Permiso.GESTIONAR_PRODUCTOS, Permiso.LISTAR_PRODUCTOS, Permiso.CONSULTAR,
-                        Permiso.EJECUTAR_PRUEBAS},
+                        Permiso.EJECUTAR_PRUEBAS, Permiso.GESTIONAR_CUENTAS},
     Rol.ATENCION: {Permiso.LISTAR_PRODUCTOS, Permiso.REGISTRAR_CLIENTE, Permiso.CREAR_PEDIDO,
                    Permiso.VER_COCINA, Permiso.CANCELAR_PEDIDO},
     Rol.COCINA: {Permiso.LISTAR_PRODUCTOS, Permiso.VER_COCINA, Permiso.CAMBIAR_ESTADO},

@@ -20,11 +20,11 @@ class PantallaPruebas(ttk.Frame):
         columnas = (("tipo", "Tipo", 45), ("codigo", "Código", 60), ("ref", "Referencia", 80),
                     ("caso", "Caso", 150), ("entrada", "Entrada", 230),
                     ("esperado", "Resultado esperado", 250), ("obtenido", "Resultado obtenido", 250),
-                    ("estado", "Estado", 95))
+                    ("estado", "Estado", 95), ("tiempo", "Tiempo", 80))
         marco = ttk.Frame(self)
         marco.pack(fill="both", expand=True, pady=(10, 0))
         self.tabla = ttk.Treeview(marco, columns=[c[0] for c in columnas], show="headings",
-                                  height=20, selectmode="browse")
+                                  height=13, selectmode="browse")
         for clave, titulo, ancho in columnas:
             self.tabla.heading(clave, text=titulo)
             self.tabla.column(clave, width=ancho, minwidth=40, anchor="w", stretch=clave != "tipo")
@@ -58,10 +58,11 @@ class PantallaPruebas(ttk.Frame):
             conteo[r.estado] += 1
             fila = self.tabla.insert("", "end", tags=(etiquetas[r.estado],), values=(
                 r.tipo, r.codigo, r.referencia, r.caso, r.entrada, r.esperado, r.obtenido,
-                simbolos[r.estado]))
+                simbolos[r.estado], f"{r.segundos:.3f} s"))
             self._resultados[fila] = r
         total = len(resultados)
-        texto = f"{conteo['Aprobada']} de {total} pruebas aprobadas"
+        duracion = sum(r.segundos for r in resultados)
+        texto = f"{conteo['Aprobada']} de {total} pruebas aprobadas · {duracion:.2f} s en total"
         if conteo["Falló"]:
             texto += f" · {conteo['Falló']} fallaron"
         if conteo["Omitida"]:
@@ -75,4 +76,4 @@ class PantallaPruebas(ttk.Frame):
         if r:
             self.lbl_detalle.config(text=f"{r.codigo} ({r.referencia}) · Entrada: {r.entrada}\n"
                                          f"Esperado: {r.esperado}\nObtenido: {r.obtenido} "
-                                         f"({r.segundos:.2f} s)")
+                                         f"\nTiempo de ejecución de la prueba: {r.segundos:.3f} s")

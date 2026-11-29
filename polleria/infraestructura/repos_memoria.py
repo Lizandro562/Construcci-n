@@ -26,6 +26,15 @@ class UsuarioRepositorioMemoria(UsuarioRepositorio):
     def obtener(self, id_usuario: int) -> Optional[Usuario]:
         return deepcopy(self._datos.get(id_usuario))
 
+    def listar(self) -> list:
+        return [deepcopy(u) for _, u in sorted(self._datos.items())]
+
+    def guardar(self, usuario: Usuario) -> Usuario:
+        if usuario.id_usuario is None:
+            usuario.id_usuario = next(self._ids)
+        self._datos[usuario.id_usuario] = deepcopy(usuario)
+        return usuario
+
 
 class ProductoRepositorioMemoria(ProductoRepositorio):
     def __init__(self):

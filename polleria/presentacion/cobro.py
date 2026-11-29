@@ -15,7 +15,7 @@ class PantallaCobro(ttk.Frame):
         columnas = (("pedido", "N.º", 70), ("hora", "Hora", 80), ("modalidad", "Modalidad", 120),
                     ("productos", "Productos", 430), ("total", "Total (S/)", 100))
         self.tabla = ttk.Treeview(self, columns=[c[0] for c in columnas], show="headings",
-                                  height=12, selectmode="browse")
+                                  height=9, selectmode="browse")
         for clave, titulo, ancho in columnas:
             self.tabla.heading(clave, text=titulo)
             self.tabla.column(clave, width=ancho, anchor="w")

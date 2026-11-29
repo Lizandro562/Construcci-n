@@ -34,6 +34,29 @@ class UsuarioRepositorioPG(UsuarioRepositorio):
             fila = cur.fetchone()
         return self._a_usuario(fila) if fila else None
 
+    def listar(self) -> list:
+        with self._bd.transaccion() as cur:
+            cur.execute(self._SELECT + "ORDER BY u.id_usuario")
+            return [self._a_usuario(f) for f in cur.fetchall()]
+
+    def guardar(self, usuario: Usuario) -> Usuario:
+        with self._bd.transaccion() as cur:
+            if usuario.id_usuario is None:
+                cur.execute(
+                    "INSERT INTO usuario (nombre, login, hash_password, id_rol, activo) "
+                    "VALUES (%s, %s, %s, (SELECT id_rol FROM rol WHERE nombre = %s), %s) "
+                    "RETURNING id_usuario",
+                    (usuario.nombre, usuario.login, usuario.hash_password, usuario.rol.value,
+                     usuario.activo))
+                usuario.id_usuario = cur.fetchone()[0]
+            else:
+                cur.execute(
+                    "UPDATE usuario SET nombre = %s, hash_password = %s, activo = %s, "
+                    "id_rol = (SELECT id_rol FROM rol WHERE nombre = %s) WHERE id_usuario = %s",
+                    (usuario.nombre, usuario.hash_password, usuario.activo, usuario.rol.value,
+                     usuario.id_usuario))
+        return usuario
+
 
 class ProductoRepositorioPG(ProductoRepositorio):
     _SELECT = "SELECT id_producto, codigo, nombre, categoria, precio, activo FROM producto "

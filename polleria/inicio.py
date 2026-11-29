@@ -5,6 +5,7 @@ from polleria.casos_uso.autenticacion import IniciarSesion
 from polleria.casos_uso.clientes import GestionarClientes
 from polleria.casos_uso.cobros import CobrarPedido
 from polleria.casos_uso.consultas import ConsultarPedidos
+from polleria.casos_uso.cuentas import GestionarCuentas
 from polleria.casos_uso.estados import CambiarEstadoPedido
 from polleria.casos_uso.pedidos import RegistrarPedido
 from polleria.casos_uso.productos import GestionarProductos
@@ -23,6 +24,7 @@ class CasosDeUso:
     consultas: ConsultarPedidos
     cobrar: CobrarPedido
     pruebas: EjecutarPruebas
+    cuentas: GestionarCuentas
 
 
 def crear_casos_de_uso(modo: str = "pg") -> CasosDeUso:
@@ -62,4 +64,5 @@ def crear_casos_de_uso(modo: str = "pg") -> CasosDeUso:
         consultas=ConsultarPedidos(pedidos, ventas),
         cobrar=CobrarPedido(pedidos, ventas),
         pruebas=EjecutarPruebas(),
+        cuentas=GestionarCuentas(usuarios, hasheador),
     )
